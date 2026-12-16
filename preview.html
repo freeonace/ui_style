@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Preview UI</title>
+	<script>
+		(function () {
+			var pref = 'system';
+			try { pref = localStorage.getItem('theme') || 'system'; } catch (e) {}
+			var dark = pref === 'dark' ||
+			(pref === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+			var root = document.documentElement;
+			root.setAttribute('data-theme-pref', pref);
+			root.style.colorScheme = dark ? 'dark' : 'light';
+		})();
+	</script>
+	<link rel="stylesheet" type="text/css" href="style.css">
+</head>
+<body>
+	<header id="ui-mod-header">
+		<nav class="lg-container flex justify-between hide-md body-1-bg py-1">
+			<div>A1</div>
+			<div>A2</div>
+		</nav>
+		<nav class="nav-bar lg-expand surface-bg sticky-ontop">
+			<div class="lg-container">
+				<a class="nav-brand" href="">UI-mod</a>
+				<button type="button" class="button-toggle">A</button>
+				<div class="ms-auto">B2</div>
+				<div>B3</div>
+			</div>
+		</nav>
+	</header>
+	<main></main>
+	<footer id="ui-mod-footer">A</footer>
+	<script src="js/app.js"></script>
+</body>
+</html>
